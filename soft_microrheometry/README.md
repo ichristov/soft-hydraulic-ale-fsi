@@ -3,7 +3,7 @@
 This folder accompanies the manuscript "Toward soft microrheometry of shear-thinning fluids" by I. C. Christov
 and S. D. Pande (in preparation); table, figure and equation numbers refer to it.
 
-[`soft_microrheometry.ipynb`](soft_microrheometry.ipynb) · [view on nbviewer](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/soft_microrheometry/soft_microrheometry.ipynb)
+[`soft_microrheometry.ipynb`](soft_microrheometry.ipynb) [![nbviewer][nbv]](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/soft_microrheometry/soft_microrheometry.ipynb)
 
 The notebook reproduces Figs. 2–6 (written to `figures/`), Tables 1 and 2, and every number the paper quotes; its last appendix lists them with the cell that computes each. Run all cells from a fresh kernel, in the repository's `fenicsx` conda environment or after `pip install -r requirements.txt jupyterlab` (Python 3.11); it takes about a minute.
 
@@ -17,3 +17,5 @@ The notebook reproduces Figs. 2–6 (written to `figures/`), Tables 1 and 2, and
 The scripts need the conda environment (dolfinx, ufl, petsc4py, mpi4py, gmsh; see [`environment.yml`](../environment.yml)); `requirements.txt` covers the notebook only.
 
 **Citation.** Please cite the paper, "Toward soft microrheometry of shear-thinning fluids" (in preparation; reference to follow), and this repository.
+
+[nbv]: https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg
