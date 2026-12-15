@@ -1,0 +1,92 @@
+% The channel of soft_microrheometry.ipynb: 3D sketch, cross-section and side view.
+% Build: pdflatex channel_schematic.tex && pdftocairo -svg channel_schematic.pdf channel_schematic.svg
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,backgrounds}
+\definecolor{water}{RGB}{213,235,250}
+\definecolor{softfill}{RGB}{224,138,32}
+\definecolor{mplblue}{RGB}{0,0,255}
+\colorlet{wall}{softfill}
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.8pt] (char) {#1};}}
+\begin{document}
+\begin{tikzpicture}[font=\normalsize,line cap=round,line join=round,>={Stealth[length=4pt,width=3pt]},
+  show background rectangle,background rectangle/.style={fill=white,draw=none},inner frame sep=4pt]
+% ---------------- 3D sketch
+\begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)},z={(0.62cm,0.34cm)},scale=1.12]
+  \def\W{2.3}\def\L{4.1}\def\Hz{0.58}\def\B{0.72}\def\U{0.46}
+  \fill[black!12] (0,0,0) -- (\W,0,0) -- (\W,0,\L) -- (0,0,\L) -- cycle;
+  \fill[water] (0,0,0) -- (\W,0,0) -- (\W,\Hz,0) -- plot[domain=\W:0,samples=40] (\x,{\Hz+\U*16*(\x/\W)^2*(1-\x/\W)^2},0) -- cycle;
+  \fill[water!70!blue!25] (\W,0,0) -- (\W,0,\L) -- (\W,\Hz,\L) -- (\W,\Hz,0) -- cycle;
+  \fill[wall,opacity=0.55] plot[domain=0:\W,samples=40] (\x,{\Hz+\U*16*(\x/\W)^2*(1-\x/\W)^2},0) -- (\W,\Hz,\L) -- (0,\Hz,\L) -- cycle;
+  \draw[wall!80!black,thick] plot[domain=0:\W,samples=40] (\x,{\Hz+\U*16*(\x/\W)^2*(1-\x/\W)^2},0);
+  \draw[wall!80!black] (\W,\Hz,0) -- (\W,\Hz,\L) -- (0,\Hz,\L);
+  \draw[wall!80!black,densely dashed] (0,\Hz,0) -- (0,\Hz,\L);
+  \draw[wall!80!black,thin] ({\W/2},{\Hz+\U},0) -- ({\W/2},\Hz,\L);
+  \fill[wall,opacity=0.22] (0,\Hz,0) -- plot[domain=0:\W,samples=40] (\x,{\Hz+\U*16*(\x/\W)^2*(1-\x/\W)^2},0) -- (\W,{\Hz+\B},0) -- (0,{\Hz+\B},0) -- cycle;
+  \fill[wall,opacity=0.14] (0,{\Hz+\B},0) -- (\W,{\Hz+\B},0) -- (\W,{\Hz+\B},\L) -- (0,{\Hz+\B},\L) -- cycle;
+  \fill[wall,opacity=0.18] (\W,\Hz,0) -- (\W,\Hz,\L) -- (\W,{\Hz+\B},\L) -- (\W,{\Hz+\B},0) -- cycle;
+  \draw[wall!70!black,thin] (0,\Hz,0) -- (0,{\Hz+\B},0) -- (\W,{\Hz+\B},0) -- (\W,\Hz,0) (\W,{\Hz+\B},0) -- (\W,{\Hz+\B},\L) -- (0,{\Hz+\B},\L) -- (0,{\Hz+\B},0) (\W,{\Hz+\B},\L) -- (\W,\Hz,\L);
+  \draw[black!70] (0,\Hz,0) -- (0,0,0) -- (\W,0,0) -- (\W,\Hz,0) (\W,0,0) -- (\W,0,\L) -- (\W,\Hz,\L);
+  \draw[->,mplblue,thick,>={Stealth[length=4.5pt,width=3.5pt]}] (\W,{\Hz/2},0.7) -- (\W,{\Hz/2},2.3) node[pos=1,right,inner sep=1.5pt] {$q$};
+  \draw[<->,thin] (0,-0.16,0) -- (\W,-0.16,0) node[midway,below,inner sep=1.5pt] {$w$};
+  \draw[<->,thin] (-0.14,0,0) -- (-0.14,\Hz,0) node[midway,left,inner sep=1.5pt] {$h_0$};
+  \draw[<->,thin] (-0.14,\Hz,0) -- (-0.14,{\Hz+\B},0) node[midway,left,inner sep=1.5pt] {$b_0$};
+  \draw[<->,thin] ({\W+0.16},-0.05,0) -- ({\W+0.16},-0.05,\L) node[midway,below right,inner sep=1pt] {$\ell$};
+  \node[wall!60!black,anchor=south] at ({\W/2},{\Hz+\B},{\L/2}) {soft wall};
+  \begin{scope}[shift={(-0.5,1.75,0)}]
+    \draw[->,thin] (0,0,0) -- (-0.45,0,0) node[left,inner sep=1pt] {$x$};
+    \draw[->,thin] (0,0,0) -- (0,0.45,0) node[above,inner sep=1pt] {$y$};
+    \draw[->,thin] (0,0,0) -- (0,0,0.8) node[right,inner sep=1pt] {$z$};
+  \end{scope}
+\end{scope}
+% ---------------- cross-section and side view, side by side at the height of the 3D sketch: the same h0, b0 and peak bulge
+\begin{scope}[xshift=6.7cm,yshift=0.3cm,scale=1.8,
+  declare function={hz=0.55; bz=0.70; amp=0.40; bulge(\x)=hz+amp*16*(\x/3)^2*(1-\x/3)^2; hside(\z)=hz+amp*(1-\z/3.6)*(1-exp(-7*\z));}]
+  % (1) cross-section at the inlet
+  \begin{scope}
+    \fill[black!20] (-0.2,-0.16) rectangle (3.2,0) (-0.2,0) rectangle (0,{hz+bz}) (3,0) rectangle (3.2,{hz+bz});
+    \fill[water] (0,0) -- (3,0) -- (3,hz) -- plot[domain=3:0,samples=40] (\x,{bulge(\x)}) -- cycle;
+    \fill[wall,opacity=0.30] plot[domain=0:3,samples=40] (\x,{bulge(\x)}) -- (3,{hz+bz}) -- (0,{hz+bz}) -- cycle;
+    \draw[wall!70!black,thin] (0,{hz+bz}) -- (3,{hz+bz});
+    \draw[black!55,densely dashed] (0,hz) -- (3,hz);
+    \draw[wall!85!black,very thick] plot[domain=0:3,samples=40] (\x,{bulge(\x)});
+    % pressure: normal to the deformed interface, tips on it
+    \foreach \x in {0.35,0.8,2.2,2.65} {
+      \pgfmathsetmacro{\yy}{bulge(\x)}
+      \pgfmathsetmacro{\sl}{amp*32/3*(\x/3)*(1-\x/3)*(1-2*\x/3)}
+      \pgfmathsetmacro{\nn}{sqrt(1+\sl*\sl)}
+      \draw[->,thin,softfill!75!black] ({\x+0.32*\sl/\nn},{\yy-0.32/\nn}) -- (\x,\yy);}
+    \node[softfill!75!black,inner sep=1pt] at (1.5,0.2) {$p(z)$};
+    \draw[<->,thin] (1.5,hz) -- (1.5,{bulge(1.5)}) node[midway,right,inner sep=2pt] {$u_y$};
+    % the shape of the interface across the span
+    \node[magenta!80!black,anchor=north west,inner sep=1.5pt] (F) at (0.06,{hz+bz-0.03}) {$\mathcal{F}(x/w)$};
+    \draw[magenta!80!black,thin,->] ([xshift=5pt]F.south west) |- (0.53,{bulge(0.57)});
+    \draw[<->,thin] (0,-0.3) -- (3,-0.3) node[midway,fill=white,inner sep=2pt] {$w$};
+    \node[anchor=south,black!70,font=\small] at (1.5,{hz+bz+0.04}) {\circled{1} cross-section $(x,y)$};
+  \end{scope}
+  % (2) side view along the middle of the span
+  \begin{scope}[xshift=3.55cm]
+    \fill[pattern=north east lines,pattern color=black!55] (0,-0.13) rectangle (3.6,0);
+    \draw[black!70,thick] (0,0) -- (3.6,0);
+    \fill[water] (0,0) -- plot[domain=0:3.6,samples=60] (\x,{hside(\x)}) -- (3.6,0) -- cycle;
+    \fill[wall,opacity=0.30] plot[domain=0:3.6,samples=60] (\x,{hside(\x)}) -- (3.6,{hz+bz}) -- (0,{hz+bz}) -- cycle;
+    \draw[wall!70!black,thin] (0,{hz+bz}) -- (3.6,{hz+bz});
+    \draw[black!55,densely dashed] (0,hz) -- (3.6,hz);
+    \draw[wall!85!black,very thick] plot[domain=0:3.6,samples=60] (\x,{hside(\x)});
+    \foreach \zs in {0.55,2.75} {
+      \pgfmathsetmacro{\hh}{hside(\zs)}\pgfmathsetmacro{\am}{0.30/\hh}
+      \draw[mplblue,thin] (\zs,0) -- (\zs,\hh);
+      \draw[mplblue,thin] plot[domain=0:1,samples=24] ({\zs+\am*4*\x*(1-\x)},{\x*\hh});
+      \foreach \k in {1,...,5} {\draw[->,thin,mplblue,>={Stealth[length=2.6pt,width=2.2pt]}] (\zs,{\k/6*\hh}) -- ({\zs+\am*4*(\k/6)*(1-\k/6)},{\k/6*\hh});}
+    }
+    \node[mplblue,anchor=west,inner sep=1pt] at (1.0,0.2) {$v_z$};
+    \draw[<->,thin] (1.7,0) -- (1.7,{hside(1.7)}) node[pos=0.36,right,inner sep=2pt] {$h(x,p(z))$};
+    \draw[->,thin] (3.6,0) -- (3.95,0) node[right,inner sep=1pt] {$z$};
+    \node[anchor=north,font=\small] at (0.25,-0.14) {$p=\Delta p$};
+    \node[anchor=north,font=\small] at (3.45,-0.14) {$p=0$};
+    \node[anchor=south,black!70,font=\small] at (1.8,{hz+bz+0.04}) {\circled{2} side view $(z,y)$};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

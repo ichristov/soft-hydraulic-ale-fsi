@@ -29,6 +29,7 @@ The badges render a notebook in place, equations and stored outputs included &md
 | `dolfin-2019/` | Legacy solvers based on the original FEniCS (DOLFIN 2019) [⚠️ **not actively updated**] |
 | `theory_steady/` | Analytical theory notebooks for steady FSI (including shear-thinning models) |
 | `theory_oscillatory/` | Analytical theory notebooks for oscillatory/streaming FSI (elastoinertial rectification) in channels and tubes |
+| `soft_microrheometry/`<br>[![nbviewer][nbv]](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/soft_microrheometry/soft_microrheometry.ipynb) | Soft microrheometry of shear-thinning fluids: reduced-order model of Carreau flow in a soft channel, compared with FSI simulations and experiments, and compliance-corrected inversion of flow rate&ndash;pressure drop data |
 
 ## Key features
 
