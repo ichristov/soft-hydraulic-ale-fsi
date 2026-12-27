@@ -16,6 +16,6 @@ The notebook reproduces Figs. 2–6 (written to `figures/`), Tables 1 and 2, and
 
 The scripts need the conda environment (dolfinx, ufl, petsc4py, mpi4py, gmsh; see [`environment.yml`](../environment.yml)); `requirements.txt` covers the notebook only.
 
-**Citation.** Please cite the paper, "Toward soft microrheometry of shear-thinning fluids" (in preparation; reference to follow), and this repository.
+**Citation.** Please cite the paper above (reference to follow) and this repository.
 
 [nbv]: https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg
