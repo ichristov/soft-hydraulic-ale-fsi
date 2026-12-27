@@ -24,7 +24,7 @@ The badges render a notebook in place, equations and stored outputs included &md
 | `ALE-FSIx_2D_steady.ipynb`<br>[![nbviewer][nbv]](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/ALE-FSIx_2D_steady.ipynb) | **Steady solver** — monolithic steady ALE-FSI formulation for 2D confined layer (classic "soft lubrication" configuration) |
 | `ALE-FSIx_3D_tapered_steady.ipynb`<br>[![nbviewer][nbv]](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/ALE-FSIx_3D_tapered_steady.ipynb) | **Steady solver** — monolithic steady ALE-FSI formulation for 3D cylindrical geometry (tapered fluid cylinder domain surrounded by tapered elastic cylinder domain and confined on the outside; type of "extruded tube" configuration) |
 | `build_gmsh_x.py` | Mesh generation helper: two-subdomain (fluid + solid) rectangle mesh via gmsh, returns tagged DOLFINx mesh; builtin examples include 2D confined layer, 3D tapered cylindrical channel with annular elastic wall, 3D rectangular fluid channel with a top elastic wall |
-| `strip_widgets.py` | Utility to strip notebook widget metadata before committing |
+| `tools/` | Maintenance scripts: `strip_widgets.py` strips notebook widget and animation outputs before committing; `make_cover.py` and `make_social_card.py` draw the images in `assets/` |
 | `environment.yml` | Conda environment for the solvers and theory notebooks (see [Environment file](#environment-file)) |
 | `dolfin-2019/` | Legacy solvers based on the original FEniCS (DOLFIN 2019) [⚠️ **not actively updated**] |
 | `theory_steady/` | Analytical theory notebooks for steady FSI (including shear-thinning models) |
