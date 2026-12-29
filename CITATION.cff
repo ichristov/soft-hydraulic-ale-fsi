@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata from this file."
-title: "soft-hydraulic-ale-fsi: Arbitrary Lagrangian–Eulerian fluid–structure interaction solvers for soft hydraulics"
+title: "soft-hydraulic-ale-fsi: theory and simulation notebooks for soft hydraulics"
 abstract: >-
-  Arbitrary Lagrangian–Eulerian (ALE) fluid–structure interaction solvers, built
-  on FEniCSx/DOLFINx, for soft hydraulics problems: pressure-driven flows in
-  compliant conduits in which a viscous (and inertial) flow and an elastic solid
-  are two-way coupled. Includes a transient quasi-direct solver and monolithic
-  steady solvers, generalized Newtonian (Carreau) fluids, a neo-Hookean solid,
-  and benchmarks against analytical soft-hydraulics theory.
+  Notebooks and solvers for soft hydraulics: pressure-driven flows in compliant
+  conduits, in which a viscous (and inertial) flow and an elastic solid are two-way
+  coupled. Includes arbitrary Lagrangian–Eulerian (ALE) fluid–structure interaction
+  solvers built on FEniCSx/DOLFINx, with generalized Newtonian (Carreau) fluids and a
+  neo-Hookean solid; theory of steady and oscillatory flows in deformable channels and
+  tubes, including elastoinertial rectification by a reciprocal theorem; and a
+  reduced-order model for rheometry in soft channels.
 type: software
 authors:
   - given-names: "Ivan C."
@@ -27,11 +28,13 @@ keywords:
   - microfluidics
   - compliant microchannel
   - elastoinertial flow
-version: "v0.2"
-date-released: "2026-09-26"
+  - elastoinertial rectification
+  - reciprocal theorem
+version: "v0.3"
+date-released: "2026-12-29"
 # The *concept* DOI ("all versions"), so this line does not go stale at each
 # release; bump `version` and `date-released` above when tagging a new one.
-# The v0.2 release itself is 10.5281/zenodo.22970055.
+# Each release also has its own DOI on Zenodo.
 doi: "10.5281/zenodo.22970054"
 identifiers:
   - type: doi

@@ -6,7 +6,7 @@
 
 ![image of the computed deformation and velocity magnitude due to fluid-structure interaction in a 2D channel with a confined compliant wall](assets/cover_image.png)
 
-Arbitrary Lagrangian&ndash;Eulerian fluid&ndash;structure interaction (FSI) solvers for [**soft hydraulics**](https://tmnt-lab.org/soft-hydraulics.html) problems &mdash; pressure-driven flows in compliant microchannels where the fluid and elastic solid are two-way coupled.
+Arbitrary Lagrangian&ndash;Eulerian fluid&ndash;structure interaction (FSI) solvers for [**soft hydraulics**](https://tmnt-lab.org/soft-hydraulics.html) problems &mdash; pressure-driven flows in compliant microchannels where the fluid and elastic solid are two-way coupled. The repository also includes theory notebooks on steady and oscillatory flows in deformable channels and tubes, and on rheometry in soft channels.
 
 Built on [FEniCSx / DOLFINx](https://github.com/fenics/dolfinx) and customized specifically for internal flow problems, using quasi-direct coupling for unsteady problems and a monolithic approach for steady problems.
 
@@ -28,8 +28,8 @@ The badges render a notebook in place, equations and stored outputs included &md
 | `environment.yml` | Conda environment for the solvers and theory notebooks (see [Environment file](#environment-file)) |
 | `dolfin-2019/` | Legacy solvers based on the original FEniCS (DOLFIN 2019) [⚠️ **not actively updated**] |
 | `theory_steady/` | Analytical theory notebooks for steady FSI (including shear-thinning models) |
-| `theory_oscillatory/` | Analytical theory notebooks for oscillatory/streaming FSI (elastoinertial rectification) in channels and tubes |
-| `soft_microrheometry/`<br>[![nbviewer][nbv]](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/soft_microrheometry/soft_microrheometry.ipynb) | Soft microrheometry of shear-thinning fluids: reduced-order model of Carreau flow in a soft channel, compared with FSI simulations and experiments, and compliance-corrected inversion of flow rate&ndash;pressure drop data |
+| `theory_oscillatory/` | Analytical theory notebooks for oscillatory/streaming FSI (elastoinertial rectification) in 2D and 3D channels and in tubes, including by the reciprocal theorem |
+| `soft_microrheometry/` | Soft microrheometry of shear-thinning fluids: reduced-order model of Carreau flow in a soft channel, compared with FSI simulations and experiments, and compliance-corrected inversion of flow rate&ndash;pressure drop data |
 
 ## Key features
 
@@ -80,13 +80,13 @@ That fragility is also why the legacy stack gets no `environment.yml`: such a fi
 
 ## Citing this code
 
-If these solvers contribute to your research, please cite the archived software release. Each release is deposited on Zenodo and has its own DOI; the DOI above is the _concept_ DOI, which always resolves to the latest version. Cite the version you actually ran when you can.
+If this code contributes to your research, please cite the archived software release. Each release is deposited on Zenodo and has its own DOI; the DOI above is the _concept_ DOI, which always resolves to the latest version. Cite the version you actually ran when you can.
 
 ```bibtex
 @software{soft-hydraulic-ale-fsi,
   author    = {Christov, Ivan C.},
-  title     = {{soft-hydraulic-ale-fsi}: Arbitrary Lagrangian--Eulerian
-               fluid--structure interaction solvers for soft hydraulics},
+  title     = {{soft-hydraulic-ale-fsi}: theory and simulation notebooks
+               for soft hydraulics},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.22970054},
