@@ -53,7 +53,7 @@ The badges render a notebook in place, equations and stored outputs included &md
 
 ### Environment file
 
-[`environment.yml`](environment.yml) builds everything needed for the FEniCSx solvers and the theory notebooks:
+[`environment.yml`](environment.yml) builds everything needed for the FEniCSx solvers and the theory notebooks, except the 3D notebook in [`theory_oscillatory/`](theory_oscillatory/):
 
 ```bash
     conda env create -f environment.yml

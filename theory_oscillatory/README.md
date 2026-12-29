@@ -9,7 +9,7 @@ Theory notebooks on elastoinertial rectification: the steady (cycle-averaged) re
 | [`oscillatory_FSI_channel_RT.ipynb`](oscillatory_FSI_channel_RT.ipynb)<br>[![nbviewer][nbv]](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/theory_oscillatory/oscillatory_FSI_channel_RT.ipynb) | Rectified flow in a 2D channel by the reciprocal theorem |
 | [`oscillatory_FSI_channel_RT_3D.ipynb`](oscillatory_FSI_channel_RT_3D.ipynb)<br>[![nbviewer][nbv]](https://nbviewer.org/github/ichristov/soft-hydraulic-ale-fsi/blob/main/theory_oscillatory/oscillatory_FSI_channel_RT_3D.ipynb) | Rectified flow in a 3D rectangular channel by the reciprocal theorem, from the shallow limit to arbitrary aspect ratio |
 
-The first three notebooks run in the repository's [`fenicsx` environment](../environment.yml). The 3D notebook needs a complex-valued build of DOLFINx, which that environment does not provide.
+The first three notebooks run in the repository's [`fenicsx` environment](../environment.yml). The 3D notebook needs a complex-valued build of DOLFINx, which that environment does not provide; it was run with DOLFINx 0.10 and the complex build of PETSc 3.25 from conda-forge.
 
 `cache_3D/` holds saved results of the slow computations in the 3D notebook, which loads them instead of recomputing; see "How to use this notebook" there.
 
